@@ -124,7 +124,7 @@ export default class AutoLinkTitle extends Plugin {
 
   async fetchUrlTitle(text: string): Promise<string> {
     console.log("["+text+"]")
-    let m = /^https:\/\/netskope\.atlassian\.net\/browse\/([A-Z]+-\d+)$/.exec(text);
+    let m = /^https:\/\/netskope\.atlassian\.net\/(?:jira\/)?browse\/([A-Z]+-\d+)$/.exec(text);
     if (m) {
       const issueKey = m[1];
 
