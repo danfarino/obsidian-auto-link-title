@@ -30,7 +30,7 @@ export default function getPageTitle(url: string): Promise<string> {
         window.loadURL(url);
 
         // Clean up the title and remove the BrowserWindow
-        ipcMain.on("pageloaded", (_event, title) => {
+        ipcMain.on("pageloaded", (_event: any, title: any) => {
           window.destroy();
           if (title != null && title != '') {
             resolve (title)
